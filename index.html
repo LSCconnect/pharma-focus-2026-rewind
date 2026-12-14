@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pharma Focus: 2026 Rewind | LSC</title>
+<meta name="claude:search" content="A year-in-review page for the Pharma Focus podcast, in the style of a music streaming year-end wrap. Listener stats, top countries, and one card per episode with key takeaways, guest quotes and career advice. Dark black page with a gold-to-red gradient, podcast season recap so far.">
+<meta name="description" content="Four conversations, four big ideas. The Pharma Focus 2026 Rewind, from the podcast presented by LSC.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@500;700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+
+  :root {
+    --black: #0b0b0b;
+    --ink: #f6f3ee;
+    --muted: #b9b2a8;
+    --gold: #f5b82e;
+    --orange: #ee7b2b;
+    --red: #d9262e;
+    --grad: linear-gradient(90deg, var(--gold) 0%, var(--orange) 50%, var(--red) 100%);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--black); color: var(--ink); font-family: Roboto, Arial, sans-serif; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+
+  .bar { position: fixed; top: 0; left: 0; right: 0; z-index: 10; display: flex; justify-content: space-between; align-items: center; padding: 14px 20px; background: linear-gradient(#0b0b0bee, #0b0b0b00); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; }
+  .bar b { font-family: "Roboto Slab", serif; letter-spacing: .04em; }
+  .progress { position: fixed; top: 0; left: 0; height: 3px; width: 0; background: var(--grad); z-index: 11; }
+
+  section { padding: 64px 24px; position: relative; overflow: hidden; display: flex; justify-content: center; }
+  .glow::before { content: ""; position: absolute; width: 70vmax; height: 70vmax; border-radius: 50%; background: radial-gradient(circle, #ee7b2b30 0%, #d9262e10 40%, transparent 70%); top: 50%; left: 50%; transform: translate(-50%, -40%); pointer-events: none; }
+  .wrap { max-width: 960px; width: 100%; text-align: center; position: relative; }
+  .kicker { font-size: 13px; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; }
+  h1, h2, .big { font-family: "Roboto Slab", Georgia, serif; font-weight: 800; line-height: 1.05; }
+  h1 { font-size: clamp(44px, 9vw, 96px); }
+  h2 { font-size: clamp(30px, 5.5vw, 52px); margin-bottom: 14px; }
+  .g { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .lead { font-size: clamp(17px, 2.3vw, 20px); max-width: 620px; margin: 0 auto; }
+  .sub { color: var(--muted); font-size: 15px; margin-top: 10px; }
+  .rule { width: 120px; height: 3px; background: var(--grad); margin: 22px auto; border-radius: 2px; }
+
+  /* Cover */
+  .hero { padding-top: 96px; }
+  .hero img { width: min(280px, 66vw); border-radius: 14px; box-shadow: 0 30px 80px #d9262e40; margin-bottom: 28px; }
+  .tag { display: inline-block; margin-top: 18px; padding: 6px 14px; border: 1px solid #ffffff30; border-radius: 999px; font-size: 13px; color: var(--muted); }
+
+  /* Breakout */
+  .badge { display: inline-block; font-family: "Roboto Slab", serif; font-weight: 800; font-size: clamp(34px, 7vw, 64px); line-height: 1; padding: 14px 24px; border-radius: 14px; background: var(--grad); color: var(--black); transform: rotate(-3deg); margin-bottom: 22px; }
+  .stat { font-family: "Roboto Slab", serif; font-weight: 800; font-size: clamp(84px, 16vw, 150px); line-height: 1; margin: 6px 0; }
+
+  .countries { list-style: none; max-width: 420px; margin: 18px auto 0; text-align: left; }
+  .countries li { display: flex; align-items: center; gap: 16px; padding: 9px 0; border-bottom: 1px solid #ffffff1f; font-family: "Roboto Slab", serif; font-weight: 700; font-size: clamp(22px, 4vw, 30px); }
+  .countries span { flex: 0 0 auto; width: 38px; height: 24px; border: 1px solid var(--orange); border-radius: 12px; font-family: Roboto, sans-serif; font-size: 12px; font-weight: 500; display: grid; place-items: center; color: var(--orange); }
+
+  /* Episodes */
+  .slide { padding: 40px 0; border-top: 1px solid #ffffff1a; scroll-margin-top: 60px; }
+  .slide:first-child { border-top: 0; padding-top: 0; }
+  .slide:last-child { padding-bottom: 0; }
+  .ep { text-align: left; display: grid; grid-template-columns: minmax(0, 280px) minmax(0, 1fr); gap: 36px; align-items: center; }
+  .ep > img { width: 100%; border-radius: 12px; box-shadow: 0 24px 60px #000a; }
+  .ep .num { font-size: 13px; letter-spacing: .2em; text-transform: uppercase; color: var(--orange); margin-bottom: 6px; }
+  .ep h3 { font-family: "Roboto Slab", serif; font-weight: 700; font-size: clamp(22px, 3.2vw, 30px); line-height: 1.15; margin-bottom: 6px; }
+  .ep .guest { color: var(--muted); font-size: 15px; margin-bottom: 4px; }
+  .label { font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--gold); margin: 18px 0 6px; }
+  .ep p { font-size: 16px; }
+  .takeaways { list-style: none; }
+  .takeaways li { position: relative; padding: 6px 0 6px 22px; font-size: 15.5px; border-bottom: 1px solid #ffffff14; }
+  .takeaways li::before { content: ""; position: absolute; left: 0; top: 14px; width: 9px; height: 9px; border-radius: 50%; background: var(--grad); }
+  blockquote { font-family: "Roboto Slab", serif; font-weight: 500; font-size: clamp(19px, 2.6vw, 24px); line-height: 1.3; padding-left: 16px; border-left: 3px solid var(--red); }
+  .think { background: #ffffff0d; border: 1px solid #ffffff1f; border-radius: 12px; padding: 14px 16px; margin-top: 18px; }
+  .think .label { margin-top: 0; }
+  .think p { font-size: 15px; }
+
+  .btn { display: inline-flex; align-items: center; gap: 10px; margin-top: 22px; padding: 12px 22px; border-radius: 999px; background: var(--grad); color: var(--black); font-weight: 700; font-size: 15px; text-decoration: none; transition: transform .15s; }
+  .btn:hover, .btn:focus-visible { transform: translateY(-2px); }
+  .btn.ghost { background: transparent; color: var(--ink); border: 1.5px solid var(--orange); }
+  .btn svg { width: 20px; height: 20px; }
+
+  /* Community */
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 22px; }
+  .pair div, .fans div { border: 1px solid #ffffff22; border-radius: 16px; padding: 22px 16px; }
+  .pair .big { font-size: clamp(48px, 9vw, 76px); }
+  .pair h4 { font-family: "Roboto Slab", serif; font-size: 19px; margin: 4px 0 6px; }
+  .pair p:not(.big) { color: var(--muted); font-size: 15px; }
+  .thanks { margin-top: 44px; }
+  .fans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 20px; }
+  .fans .big { font-size: clamp(42px, 8vw, 64px); }
+  .fans small { display: block; color: var(--muted); font-size: 14px; margin-top: 4px; }
+
+  footer { text-align: center; padding: 32px 24px 48px; color: var(--muted); font-size: 13px; border-top: 1px solid #ffffff1a; }
+  footer a { color: var(--orange); }
+
+  .reveal { opacity: 0; transform: translateY(20px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; transition: none; }
+    html { scroll-behavior: auto; }
+  }
+
+  @media (max-width: 760px) {
+    section { padding: 52px 18px; }
+    .pair { grid-template-columns: 1fr; }
+    .ep { grid-template-columns: 1fr; gap: 20px; }
+    .ep > img { max-width: 240px; margin: 0 auto; display: block; }
+    .fans { gap: 8px; }
+    .fans div { padding: 16px 6px; }
+  }
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<div class="bar"><span><b>PHARMA <span class="g">FOCUS</span></b> &middot; 2026 Rewind</span><span>LSC</span></div>
+
+<!-- 1. Cover -->
+<section class="hero glow">
+  <div class="wrap reveal" style="max-width:760px">
+    <img src="images/cover.jpg" alt="Pharma Focus podcast cover, presented by LSC">
+    <p class="kicker">Pharma Focus &middot; Season 1 so far</p>
+    <h1>2026 <span class="g">Rewind</span></h1>
+    <div class="rule"></div>
+    <p class="lead">Four conversations. Four big ideas about where pharma is heading. Here's the story so far, and what our guests want you to take into 2027.</p>
+    <p class="tag">More Season 1 episodes on the way</p>
+  </div>
+</section>
+
+<!-- 2. Breakout show -->
+<section>
+  <div class="wrap reveal" style="max-width:760px">
+    <div class="badge">Breakout Show 2026</div>
+    <p class="lead">Our debut season was more popular than</p>
+    <p class="stat g" data-count="79" data-suffix="%">79%</p>
+    <p class="lead">of other new shows on Spotify.</p>
+    <p class="sub">Thank you for listening, sharing and talking back.</p>
+  </div>
+</section>
+
+<!-- 3. Countries -->
+<section>
+  <div class="wrap reveal" style="max-width:760px">
+    <p class="kicker">Ireland first. Then the world.</p>
+    <h2>Played in <span class="g" data-count="6">6</span> countries</h2>
+    <p class="lead">Conversations about Irish pharma travelled further than we expected.</p>
+    <ol class="countries">
+      <li><span>1</span>Ireland</li>
+      <li><span>2</span>Brazil</li>
+      <li><span>3</span>United States</li>
+      <li><span>4</span>Spain</li>
+      <li><span>5</span>France</li>
+    </ol>
+  </div>
+</section>
+
+<!-- 4. Most shared -->
+<section class="glow">
+  <div class="wrap reveal" style="max-width:760px">
+    <p class="kicker">Your most-shared episode</p>
+    <h2>Episode 1 <span class="g">started it all</span></h2>
+    <p class="lead">Growing Pharma Without Growing Emissions was the episode you shared most, and the one most first-time listeners started with.</p>
+    <a class="btn ghost" href="#ep1">Rewind Episode 1 &darr;</a>
+  </div>
+</section>
+
+<!-- 5. Episodes -->
+<section id="episodes">
+  <div class="wrap">
+        <article class="slide reveal" id="ep1" aria-label="Episode 1">
+          <div class="ep">
+            <img src="images/ep-1.jpg" alt="Episode 1: Growing Pharma Without Growing Emissions, with Oisin O'Diomasaigh and Michael Kilkelly">
+            <div>
+              <p class="num">Episode 01</p>
+              <h3>Growing Pharma Without Growing Emissions</h3>
+              <p class="guest">Michael Kilkelly, Senior Executive EHS at BioPharmaChem Ireland</p>
+              <p class="label">The big idea</p>
+              <p>Ireland's biopharma sector has grown its exports and jobs while key environmental numbers have come down. Michael puts it down to the shift from high-volume, lower-value products to low-volume, high-value ones, along with new technology and tough regulation.</p>
+              <p class="label">Key takeaways</p>
+              <ul class="takeaways"><li>Every decision on site starts with three non-negotiables: safety of the person, the environment and the patient.</li><li>The one number going the wrong way is hazardous waste, driven by solvent-heavy processes. Work is under way on GMP solvent recovery in Ireland.</li><li>Good safety means watching leading indicators, not just lagging ones, and being on the floor: walk the line, talk to operators.</li></ul>
+              <p class="label">In his words</p>
+              <blockquote>&ldquo;Engage early and engage often.&rdquo;</blockquote>
+              <div class="think">
+                <p class="label">Worth thinking about</p>
+                <p>His advice for young chemists and engineers: spend a few years with contract manufacturers. The processes are less mature and decisions come faster, so you take on more responsibility, sooner.</p>
+              </div>
+              <a class="btn" href="https://open.spotify.com/episode/5Ep2JP8oybRmZzB9ssAb7q" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Listen to Episode 1</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="slide reveal" id="ep2" aria-label="Episode 2">
+          <div class="ep">
+            <img src="images/ep-2.jpg" alt="Episode 2: Inside Ireland's Biopharma Success Story, with Oisin O'Diomasaigh and Darrin Morrissey">
+            <div>
+              <p class="num">Episode 02</p>
+              <h3>Inside Ireland's Biopharma Success Story</h3>
+              <p class="guest">Darrin Morrissey, CEO at NIBRT</p>
+              <p class="label">The big idea</p>
+              <p>Darrin has watched Ireland grow from two biologics facilities to more than twenty-five, built on consistent quality and people regulators can rely on. The next challenge is the gap between what labs discover and what can be made at scale, and it's widest in advanced therapies.</p>
+              <p class="label">Key takeaways</p>
+              <ul class="takeaways"><li>Global companies keep choosing Ireland for its consistent quality.</li><li>Regulators trust the people coming through the Irish system, and that pipeline is a big part of the story.</li><li>The next opportunity is closing the gap between discovery and large-scale manufacturing.</li></ul>
+              <div class="think">
+                <p class="label">Worth thinking about</p>
+                <p>Career paths in this industry are no longer linear. Companies increasingly value mindset and adaptability over a straight-line CV, so a detour can count in your favour.</p>
+              </div>
+              <a class="btn" href="https://open.spotify.com/episode/65C4AoaKYq2kCWPsXpk6eM" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Listen to Episode 2</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="slide reveal" id="ep3" aria-label="Episode 3">
+          <div class="ep">
+            <img src="images/ep-3.jpg" alt="Episode 3: Preparing Ireland's Pharma Workforce for an AI Powered Future, with Oisin O'Diomasaigh and Philip Gammell">
+            <div>
+              <p class="num">Episode 03</p>
+              <h3>Preparing Ireland's Pharma Workforce for an AI Powered Future</h3>
+              <p class="guest">Philip Gammell, Past President of the ISPE Ireland Affiliate (2023 to 2026)</p>
+              <p class="label">The big idea</p>
+              <p>AI will change roles across pharma, but nobody can yet say exactly how. What is clear is the kind of profile in demand: process and GMP knowledge first, with digital and AI skills layered on top.</p>
+              <p class="label">Key takeaways</p>
+              <ul class="takeaways"><li>The biggest change in 30 years: the move from paper to digital. The core know-how of making medicines has barely changed.</li><li>Regulators are rightly cautious. In GMP, AI is limited to static, predictable models with a human in the loop.</li><li>Roles will evolve. A QA specialist today could be validating AI systems tomorrow.</li><li>Ireland needs a roadmap for AI-enabled roles, and a strategy for cell and gene therapies.</li></ul>
+              <p class="label">In his words</p>
+              <blockquote>&ldquo;AI won't take your job, but somebody using AI will take your job.&rdquo;</blockquote>
+              <div class="think">
+                <p class="label">Worth thinking about</p>
+                <p>Keep doing what AI can't. Philip's advice: never stop learning, and stay curious, creative and a good communicator.</p>
+              </div>
+              <a class="btn" href="https://open.spotify.com/episode/4Hnd3URAxJiEAWUHkaGHRs" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Listen to Episode 3</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="slide reveal" id="ep4" aria-label="Episode 4">
+          <div class="ep">
+            <img src="images/ep-4.jpg" alt="Episode 4: Your Pharma Site Uses AI. But Do You Know What It's Doing? With Oisin O'Diomasaigh and Siobhán O'Leary">
+            <div>
+              <p class="num">Episode 04</p>
+              <h3>Your Pharma Site Uses AI. But Do You Know What It's Doing?</h3>
+              <p class="guest">Siobhán O'Leary, Co-Founder &amp; CEO, The Institute of Applied AI</p>
+              <p class="label">The big idea</p>
+              <p>Regulators can now ask sites what AI they're using and how it's controlled. Siobhán's starting points: a register of AI use cases with risk classification, role-based AI literacy, and a shared vocabulary so everyone means the same thing when they say "AI".</p>
+              <p class="label">Key takeaways</p>
+              <ul class="takeaways"><li>There is lots of AI experimentation on sites, but also a lot of hesitation about what it means for teams.</li><li>Trust by design rests on four pillars: oversight, traceability, evidence and competence.</li><li>The HPRA can now ask sites about their AI use under the EU AI Act. Knowing what's in use, and how risky it is, keeps you in control.</li></ul>
+              <p class="label">The question she leaves you with</p>
+              <blockquote>&ldquo;Could you stand over every AI-assisted decision that you or your team have made in the last quarter?&rdquo;</blockquote>
+              <div class="think">
+                <p class="label">Worth thinking about</p>
+                <p>A training course alone isn't competence. Real competence is your domain experience combined with an understanding of AI, shown by being able to judge its outputs and spot when they're wrong.</p>
+              </div>
+              <a class="btn" href="https://open.spotify.com/episode/7az9Zi1g3wugGsSlDUwei7" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Listen to Episode 4</a>
+            </div>
+          </div>
+        </article>
+    </div>
+</section>
+
+<!-- 6. Community + thank you -->
+<section>
+  <div class="wrap reveal" style="max-width:760px">
+    <p class="kicker">You kept the conversation going</p>
+    <h2>Talked about. <span class="g">Passed on.</span></h2>
+    <div class="pair">
+      <div>
+        <p class="big g" data-count="86" data-suffix="%">86%</p>
+        <h4>Hot Topic 2026</h4>
+        <p>More comments than 86% of other shows</p>
+      </div>
+      <div>
+        <p class="big g" data-count="87" data-suffix="%">87%</p>
+        <h4>Highly Recommended 2026</h4>
+        <p>More shares than 87% of other shows</p>
+      </div>
+    </div>
+
+    <div class="thanks">
+      <h2>Thank <span class="g">you</span></h2>
+      <p class="lead">Most of you tuned in in the afternoon. And for some of you, Pharma Focus was more than a podcast you listened to.</p>
+      <div class="fans">
+        <div><p class="big g" data-count="15">15</p><small>listeners' #1 show</small></div>
+        <div><p class="big g" data-count="38">38</p><small>listeners' top 5</small></div>
+        <div><p class="big g" data-count="54">54</p><small>listeners' top 10</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. Finale -->
+<section class="glow">
+  <div class="wrap reveal" style="max-width:760px">
+    <p class="kicker">Season 1 isn't over yet</p>
+    <h2>More conversations <span class="g">in 2027</span></h2>
+    <p class="lead">Follow Pharma Focus so you're first to hear the next episode. Something to listen to over the break, too.</p>
+    <a class="btn" href="https://open.spotify.com/show/5kooOYWfRpdjc9ZX7BqQeq" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm4.6 14.4a.62.62 0 0 1-.86.2c-2.350-1.43-5.3-1.76-8.78-.96a.62.62 0 1 1-.28-1.22c3.8-.87 7.07-.5 9.7 1.12.3.18.39.57.21.86Zm1.22-2.72a.78.78 0 0 1-1.07.26c-2.69-1.65-6.79-2.13-9.970-1.17a.78.78 0 1 1-.45-1.5c3.63-1.1 8.15-.57 11.24 1.33.37.22.48.7.25 1.080Zm.1-2.84C14.7 8.92 9.38 8.75 6.3 9.68a.94.94 0 1 1-.54-1.8c3.53-1.07 9.4-.86 13.12 1.34a.94.94 0 0 1-.96 1.62Z"/></svg>Follow on Spotify</a>
+    <div class="rule"></div>
+    <p class="lead" style="font-size:17px">One question for you: what's the one challenge you think will shape life sciences in 2027?</p>
+    <a class="btn ghost" href="mailto:podcast@lsc.ie?subject=My%202027%20challenge">Tell us at podcast@lsc.ie</a>
+  </div>
+</section>
+
+<footer>
+  Pharma Focus is presented by LSC, Ireland's largest independent life sciences resourcing company.<br>
+  <a href="https://lscconnect.com" target="_blank" rel="noopener">lscconnect.com</a> &middot; Listener figures from Spotify for Creators, 2026.
+</footer>
+
+<script>
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Reveal blocks as they scroll into view, and count numbers up
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('in');
+      e.target.querySelectorAll('[data-count]').forEach(countUp);
+      io.unobserve(e.target);
+    });
+  }, { threshold: 0.2 });
+  document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+
+  function countUp(el) {
+    if (calm || el.dataset.done) return;
+    el.dataset.done = '1';
+    const end = Number(el.dataset.count), suffix = el.dataset.suffix || '';
+    const start = performance.now(), dur = 1200;
+    (function tick(now) {
+      const t = Math.min((now - start) / dur, 1);
+      el.textContent = Math.round(end * (1 - Math.pow(1 - t, 3))) + suffix;
+      if (t < 1) requestAnimationFrame(tick);
+    })(start);
+  }
+
+  // Reading progress bar
+  const bar = document.getElementById('progress');
+  addEventListener('scroll', () => {
+    const h = document.documentElement;
+    bar.style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + '%';
+  }, { passive: true });
+</script>
+</body>
+</html>
